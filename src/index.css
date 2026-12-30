@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background-color: #080d1a;
+    color: #efe7d6;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(28, 43, 79, 0.55) 0%, rgba(8, 13, 26, 0) 68%),
+      radial-gradient(ellipse 60% 45% at 85% 95%, rgba(212, 176, 106, 0.06) 0%, rgba(8, 13, 26, 0) 65%),
+      #080d1a;
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-sc {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+}
+
+/* Subtle static starfield */
+.starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(240, 216, 168, 0.45), transparent),
+    radial-gradient(1px 1px at 28% 72%, rgba(239, 231, 214, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 44% 26%, rgba(212, 176, 106, 0.35), transparent),
+    radial-gradient(1px 1px at 67% 14%, rgba(239, 231, 214, 0.28), transparent),
+    radial-gradient(1.5px 1.5px at 81% 38%, rgba(240, 216, 168, 0.38), transparent),
+    radial-gradient(1px 1px at 92% 76%, rgba(239, 231, 214, 0.25), transparent),
+    radial-gradient(1px 1px at 18% 88%, rgba(212, 176, 106, 0.28), transparent),
+    radial-gradient(1px 1px at 56% 84%, rgba(239, 231, 214, 0.22), transparent),
+    radial-gradient(1px 1px at 74% 62%, rgba(240, 216, 168, 0.28), transparent),
+    radial-gradient(1px 1px at 36% 52%, rgba(239, 231, 214, 0.18), transparent);
+}
+
+/* 3D card flip */
+.card-scene {
+  perspective: 1100px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-front {
+  transform: rotateY(180deg);
+}
+
+/* Gentle shuffle motion */
+@keyframes shuffleLeft {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-46px) rotate(-9deg);
+  }
+  50% {
+    transform: translateX(22px) rotate(4deg);
+  }
+  75% {
+    transform: translateX(-18px) rotate(-3deg);
+  }
+}
+
+@keyframes shuffleRight {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(46px) rotate(9deg);
+  }
+  50% {
+    transform: translateX(-22px) rotate(-4deg);
+  }
+  75% {
+    transform: translateX(18px) rotate(3deg);
+  }
+}
+
+@keyframes shuffleCenter {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.03);
+  }
+}
+
+.animate-shuffle-left {
+  animation: shuffleLeft 0.9s ease-in-out infinite;
+}
+
+.animate-shuffle-right {
+  animation: shuffleRight 0.9s ease-in-out infinite;
+}
+
+.animate-shuffle-center {
+  animation: shuffleCenter 0.9s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Refined horizontal scrollbar for deck on small screens */
+.deck-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+.deck-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 9999px;
+}
+.deck-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 176, 106, 0.35);
+  border-radius: 9999px;
+}
